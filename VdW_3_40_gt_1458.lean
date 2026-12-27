@@ -1,10 +1,10 @@
 /-!
 Standalone Lean 4 Kernel-Checked Certificate (`decide +kernel`, zero `sorry`, zero `native_decide`)
-proving the Van der Waerden lower bound `W(3, 43) > 1566` (`w(2; 3, 43) >= 1567`).
+proving the Van der Waerden lower bound `W(3, 40) > 1458` (`w(2; 3, 40) >= 1459`).
 Compatible with `palomar-registry.org` (`Green14` / `VdW` format).
 -/
 
-namespace VdWCert_43_1566
+namespace VdWCert_40_1458
 
 def starts (m d : Nat) : Nat → Nat
   | 0 => m
@@ -25,18 +25,18 @@ theorem start_bit {m d a j : Nat} (h : ∀ i ≤ j, m.testBit (a + i * d)) :
 def clear (N k m : Nat) : Bool :=
   (List.range ((N - 1) / (k - 1))).all fun d => starts m (d + 1) (k - 1) == 0
 
-def red : Nat := 0x220000000000404080080000000001008000002180000001002c00000000420000000008000008514000040000000002120000211000000020008000000408000082014100020000020032800040010000408000800204000000000100080000001000000000ca010000004100000020000000001000408004000404000100208000000084000104200000000020400201080a0000005000010000821004000208006000200002000000000104040080800000200010000008000800000000400021
+def red : Nat := 0x1000000001000402000180000200000000102003000000c000000040002000082004200000424100000000040000d0000002009440000010008800200104c0000800040020000000004002200000000108000000002000000051000024020000a0000000040808040008000100010100010008020000000050880000840400000020009000008100800400002200004801000100000080000a000c001000800000020510000000008000010110000000002200002020
 
-def blue : Nat := (2 ^ 1566 - 1) ^^^ red
+def blue : Nat := (2 ^ 1458 - 1) ^^^ red
 
-theorem no_red_3ap : clear 1566 3 red = true := by
+theorem no_red_3ap : clear 1458 3 red = true := by
   decide +kernel
 
-theorem no_blue_43ap : clear 1566 43 blue = true := by
+theorem no_blue_40ap : clear 1458 40 blue = true := by
   decide +kernel
 
-theorem vdw_w2_3_43_gt_1566_cert :
-    clear 1566 3 red = true ∧ clear 1566 43 blue = true :=
-  ⟨no_red_3ap, no_blue_43ap⟩
+theorem vdw_w2_3_40_gt_1458_cert :
+    clear 1458 3 red = true ∧ clear 1458 40 blue = true :=
+  ⟨no_red_3ap, no_blue_40ap⟩
 
-end VdWCert_43_1566
+end VdWCert_40_1458

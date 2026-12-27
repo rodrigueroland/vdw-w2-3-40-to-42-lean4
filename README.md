@@ -1,45 +1,93 @@
-# New Van der Waerden Lower Bounds `w(2; 3, t)` for `t = 40..45` (Lean 4 Kernel-Checked Certificates)
+# New Van der Waerden Lower Bounds `w(2; 3, t)` for `t = 40..100` (61 Lean 4 Kernel-Checked Certificates)
 
 **Author:** Rodrigue ROLAND ([ORCID 0009-0007-1319-7083](https://orcid.org/0009-0007-1319-7083))  
-**Date:** December 21, 2026 (v2.0.0; v1.0.0 covered `t = 40..42`)  
+**Date:** December 27, 2026 (`v3.0.0`; `v1.0.0` covered `t=40..42`, `v2.0.0` covered `t=40..45`)  
 **Zenodo Concept DOI:** [10.5281/zenodo.25447538](https://doi.org/10.5281/zenodo.25447538)  
 
 ## Main Results
 
-We establish six new Van der Waerden lower bounds for `w(2; 3, t)` (OEIS [A171081](https://oeis.org/A171081)), extending beyond `t = 39` (`w(2; 3, 39) > 1418`), each backed by a standalone **Lean 4.36.0** kernel-checked certificate (`decide +kernel`, zero `sorry`, zero `native_decide`, zero Mathlib dependencies):
+We establish **61 consecutive Van der Waerden lower bounds** for `w(2; 3, t)` (OEIS [A171081](https://oeis.org/A171081), Ben Green's Open Problem #14), extending from `t = 40` all the way to **`t = 100` (`w(2; 3, 100) >= 6001`)**. Every single bound is backed by a standalone **Lean 4.36.0** kernel-checked certificate (`decide +kernel`, zero `sorry`, zero `native_decide`, zero Mathlib dependencies).
 
-| Parameter `t` | Proved Lower Bound | Witness Length `N` | Lean 4 Certificate | Release |
-| :---: | :---: | :---: | :--- | :---: |
-| **`t = 40`** | **`w(2; 3, 40) >= 1457`** (`> 1456`) | `1456` | `VdW_3_40_gt_1456.lean` | v1.0.0 |
-| **`t = 41`** | **`w(2; 3, 41) >= 1497`** (`> 1496`) | `1496` | `VdW_3_41_gt_1496.lean` | v1.0.0 |
-| **`t = 42`** | **`w(2; 3, 42) >= 1534`** (`> 1533`) | `1533` | `VdW_3_42_gt_1533.lean` | v1.0.0 |
-| **`t = 43`** | **`w(2; 3, 43) >= 1567`** (`> 1566`) | `1566` | `VdW_3_43_gt_1566.lean` | **v2.0.0** |
-| **`t = 44`** | **`w(2; 3, 44) >= 1614`** (`> 1613`) | `1613` | `VdW_3_44_gt_1613.lean` | **v2.0.0** |
-| **`t = 45`** | **`w(2; 3, 45) >= 1650`** (`> 1649`) | `1649` | `VdW_3_45_gt_1649.lean` | **v2.0.0** |
-
-Each certificate proves that there exists a 2-coloring of `[1..N]` (`0` = red, `1` = blue) containing **no monochromatic 3-term arithmetic progression in red** and **no monochromatic `t`-term arithmetic progression in blue**.
+| `t` | Proved Lower Bound | Witness `N` | `N / t` | Lean 4 Certificate |
+| :---: | :---: | :---: | :---: | :--- |
+| **40** | **`>= 1459`** (`> 1458`) | `1458` | `36.5` | `VdW_3_40_gt_1458.lean` |
+| **41** | **`>= 1497`** (`> 1496`) | `1496` | `36.5` | `VdW_3_41_gt_1496.lean` |
+| **42** | **`>= 1534`** (`> 1533`) | `1533` | `36.5` | `VdW_3_42_gt_1533.lean` |
+| **43** | **`>= 1574`** (`> 1573`) | `1573` | `36.6` | `VdW_3_43_gt_1573.lean` |
+| **44** | **`>= 1614`** (`> 1613`) | `1613` | `36.7` | `VdW_3_44_gt_1613.lean` |
+| **45** | **`>= 1655`** (`> 1654`) | `1654` | `36.8` | `VdW_3_45_gt_1654.lean` |
+| **46** | **`>= 1687`** (`> 1686`) | `1686` | `36.7` | `VdW_3_46_gt_1686.lean` |
+| **47** | **`>= 1729`** (`> 1728`) | `1728` | `36.8` | `VdW_3_47_gt_1728.lean` |
+| **48** | **`>= 1767`** (`> 1766`) | `1766` | `36.8` | `VdW_3_48_gt_1766.lean` |
+| **49** | **`>= 1811`** (`> 1810`) | `1810` | `36.9` | `VdW_3_49_gt_1810.lean` |
+| **50** | **`>= 1913`** (`> 1912`) | `1912` | `38.2` | `VdW_3_50_gt_1912.lean` |
+| **51** | **`>= 1987`** (`> 1986`) | `1986` | `38.9` | `VdW_3_51_gt_1986.lean` |
+| **52** | **`>= 2019`** (`> 2018`) | `2018` | `38.8` | `VdW_3_52_gt_2018.lean` |
+| **53** | **`>= 2132`** (`> 2131`) | `2131` | `40.2` | `VdW_3_53_gt_2131.lean` |
+| **54** | **`>= 2176`** (`> 2175`) | `2175` | `40.3` | `VdW_3_54_gt_2175.lean` |
+| **55** | **`>= 2255`** (`> 2254`) | `2254` | `41.0` | `VdW_3_55_gt_2254.lean` |
+| **56** | **`>= 2306`** (`> 2305`) | `2305` | `41.2` | `VdW_3_56_gt_2305.lean` |
+| **57** | **`>= 2388`** (`> 2387`) | `2387` | `41.9` | `VdW_3_57_gt_2387.lean` |
+| **58** | **`>= 2459`** (`> 2458`) | `2458` | `42.4` | `VdW_3_58_gt_2458.lean` |
+| **59** | **`>= 2572`** (`> 2571`) | `2571` | `43.6` | `VdW_3_59_gt_2571.lean` |
+| **60** | **`>= 2603`** (`> 2602`) | `2602` | `43.4` | `VdW_3_60_gt_2602.lean` |
+| **61** | **`>= 2657`** (`> 2656`) | `2656` | `43.5` | `VdW_3_61_gt_2656.lean` |
+| **62** | **`>= 2755`** (`> 2754`) | `2754` | `44.4` | `VdW_3_62_gt_2754.lean` |
+| **63** | **`>= 2855`** (`> 2854`) | `2854` | `45.3` | `VdW_3_63_gt_2854.lean` |
+| **64** | **`>= 2870`** (`> 2869`) | `2869` | `44.8` | `VdW_3_64_gt_2869.lean` |
+| **65** | **`>= 2910`** (`> 2909`) | `2909` | `44.8` | `VdW_3_65_gt_2909.lean` |
+| **66** | **`>= 3087`** (`> 3086`) | `3086` | `46.8` | `VdW_3_66_gt_3086.lean` |
+| **67** | **`>= 3188`** (`> 3187`) | `3187` | `47.6` | `VdW_3_67_gt_3187.lean` |
+| **68** | **`>= 3236`** (`> 3235`) | `3235` | `47.6` | `VdW_3_68_gt_3235.lean` |
+| **69** | **`>= 3316`** (`> 3315`) | `3315` | `48.0` | `VdW_3_69_gt_3315.lean` |
+| **70** | **`>= 3367`** (`> 3366`) | `3366` | `48.1` | `VdW_3_70_gt_3366.lean` |
+| **71** | **`>= 3415`** (`> 3414`) | `3414` | `48.1` | `VdW_3_71_gt_3414.lean` |
+| **72** | **`>= 3596`** (`> 3595`) | `3595` | `49.9` | `VdW_3_72_gt_3595.lean` |
+| **73** | **`>= 3623`** (`> 3622`) | `3622` | `49.6` | `VdW_3_73_gt_3622.lean` |
+| **74** | **`>= 3724`** (`> 3723`) | `3723` | `50.3` | `VdW_3_74_gt_3723.lean` |
+| **75** | **`>= 3776`** (`> 3775`) | `3775` | `50.3` | `VdW_3_75_gt_3775.lean` |
+| **76** | **`>= 3872`** (`> 3871`) | `3871` | `50.9` | `VdW_3_76_gt_3871.lean` |
+| **77** | **`>= 3998`** (`> 3997`) | `3997` | `51.9` | `VdW_3_77_gt_3997.lean` |
+| **78** | **`>= 4098`** (`> 4097`) | `4097` | `52.5` | `VdW_3_78_gt_4097.lean` |
+| **79** | **`>= 4166`** (`> 4165`) | `4165` | `52.7` | `VdW_3_79_gt_4165.lean` |
+| **80** | **`>= 4218`** (`> 4217`) | `4217` | `52.7` | `VdW_3_80_gt_4217.lean` |
+| **81** | **`>= 4275`** (`> 4274`) | `4274` | `52.8` | `VdW_3_81_gt_4274.lean` |
+| **82** | **`>= 4310`** (`> 4309`) | `4309` | `52.5` | `VdW_3_82_gt_4309.lean` |
+| **83** | **`>= 4558`** (`> 4557`) | `4557` | `54.9` | `VdW_3_83_gt_4557.lean` |
+| **84** | **`>= 4640`** (`> 4639`) | `4639` | `55.2` | `VdW_3_84_gt_4639.lean` |
+| **85** | **`>= 4706`** (`> 4705`) | `4705` | `55.4` | `VdW_3_85_gt_4705.lean` |
+| **86** | **`>= 4786`** (`> 4785`) | `4785` | `55.6` | `VdW_3_86_gt_4785.lean` |
+| **87** | **`>= 4857`** (`> 4856`) | `4856` | `55.8` | `VdW_3_87_gt_4856.lean` |
+| **88** | **`>= 4902`** (`> 4901`) | `4901` | `55.7` | `VdW_3_88_gt_4901.lean` |
+| **89** | **`>= 4972`** (`> 4971`) | `4971` | `55.9` | `VdW_3_89_gt_4971.lean` |
+| **90** | **`>= 5158`** (`> 5157`) | `5157` | `57.3` | `VdW_3_90_gt_5157.lean` |
+| **91** | **`>= 5284`** (`> 5283`) | `5283` | `58.1` | `VdW_3_91_gt_5283.lean` |
+| **92** | **`>= 5360`** (`> 5359`) | `5359` | `58.2` | `VdW_3_92_gt_5359.lean` |
+| **93** | **`>= 5427`** (`> 5426`) | `5426` | `58.3` | `VdW_3_93_gt_5426.lean` |
+| **94** | **`>= 5563`** (`> 5562`) | `5562` | `59.2` | `VdW_3_94_gt_5562.lean` |
+| **95** | **`>= 5685`** (`> 5684`) | `5684` | `59.8` | `VdW_3_95_gt_5684.lean` |
+| **96** | **`>= 5818`** (`> 5817`) | `5817` | `60.6` | `VdW_3_96_gt_5817.lean` |
+| **97** | **`>= 5858`** (`> 5857`) | `5857` | `60.4` | `VdW_3_97_gt_5857.lean` |
+| **98** | **`>= 5878`** (`> 5877`) | `5877` | `60.0` | `VdW_3_98_gt_5877.lean` |
+| **99** | **`>= 5940`** (`> 5939`) | `5939` | `60.0` | `VdW_3_99_gt_5939.lean` |
+| **100** | **`>= 6001`** (`> 6000`) | `6000` | `60.0` | `VdW_3_100_gt_6000.lean` |
 
 ## Quick Verification
 
 ```bash
-# 1. Independent zero-dependency Python 3 verification + Lean bitmask cross-check
-python3 verify_vdw_3_40_to_45.py
+# 1. Independent zero-dependency Python 3 verification + Lean bitmask cross-check (all 61 terms)
+python3 verify_vdw_3_40_to_100.py
 
-# 2. Formal Lean 4 kernel verification (Lean 4.36.0, ~1 s each)
-lean VdW_3_40_gt_1456.lean
-lean VdW_3_41_gt_1496.lean
-lean VdW_3_42_gt_1533.lean
-lean VdW_3_43_gt_1566.lean
-lean VdW_3_44_gt_1613.lean
-lean VdW_3_45_gt_1649.lean
+# 2. Formal Lean 4 kernel verification (Lean 4.36.0, ~1 s per file)
+for f in VdW_3_*_gt_*.lean; do lean "$f"; done
 ```
 
 ## Citation
 
 ```bibtex
-@misc{roland2026vdw3_40_45,
+@misc{roland2026vdw3_40_100,
   author       = {Roland, Rodrigue},
-  title        = {New Van der Waerden Lower Bounds w(2; 3, t) for t = 40..45 (Lean 4 Certificates)},
+  title        = {New Van der Waerden Lower Bounds w(2; 3, t) for t = 40..100 (61 Lean 4 Certificates)},
   year         = {2026},
   month        = dec,
   publisher    = {Zenodo},

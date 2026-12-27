@@ -1,10 +1,10 @@
 /-!
 Standalone Lean 4 Kernel-Checked Certificate (`decide +kernel`, zero `sorry`, zero `native_decide`)
-proving the Van der Waerden lower bound `W(3, 45) > 1649` (`w(2; 3, 45) >= 1650`).
+proving the Van der Waerden lower bound `W(3, 46) > 1686` (`w(2; 3, 46) >= 1687`).
 Compatible with `palomar-registry.org` (`Green14` / `VdW` format).
 -/
 
-namespace VdWCert_45_1649
+namespace VdWCert_46_1686
 
 def starts (m d : Nat) : Nat → Nat
   | 0 => m
@@ -25,18 +25,18 @@ theorem start_bit {m d a j : Nat} (h : ∀ i ≤ j, m.testBit (a + i * d)) :
 def clear (N k m : Nat) : Bool :=
   (List.range ((N - 1) / (k - 1))).all fun d => starts m (d + 1) (k - 1) == 0
 
-def red : Nat := 0x10000004000000021020000002100000000001008000010000004040002c000000200000020102010000005a000084000000004200000200100000002801800000000020000001400002000200000004000001800000800400000000040080a000080000001000000000ca010000005000000020080040000000400000020404000100b0a0002000800010000000000800604000000c0a0000001000010000024004000200004000000001000180000000001400800000240410000210000800000000010000020000000020
+def red : Nat := 0x200000000080000060200000000400c000010000000002000101000001080014801000020840000000001012000000a000004801000000008400000820000000500102001000000001004280800400040000040000000200400100090000000048200000001000000020000050010400000000a2000000400090a000000084000000080000020260000001090000200000100000008000000210100024002020000800840000000400008001400000100200000000480001000000800600800000600000000002020000010000020000000
 
-def blue : Nat := (2 ^ 1649 - 1) ^^^ red
+def blue : Nat := (2 ^ 1686 - 1) ^^^ red
 
-theorem no_red_3ap : clear 1649 3 red = true := by
+theorem no_red_3ap : clear 1686 3 red = true := by
   decide +kernel
 
-theorem no_blue_45ap : clear 1649 45 blue = true := by
+theorem no_blue_46ap : clear 1686 46 blue = true := by
   decide +kernel
 
-theorem vdw_w2_3_45_gt_1649_cert :
-    clear 1649 3 red = true ∧ clear 1649 45 blue = true :=
-  ⟨no_red_3ap, no_blue_45ap⟩
+theorem vdw_w2_3_46_gt_1686_cert :
+    clear 1686 3 red = true ∧ clear 1686 46 blue = true :=
+  ⟨no_red_3ap, no_blue_46ap⟩
 
-end VdWCert_45_1649
+end VdWCert_46_1686

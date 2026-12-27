@@ -1,0 +1,42 @@
+/-!
+Standalone Lean 4 Kernel-Checked Certificate (`decide +kernel`, zero `sorry`, zero `native_decide`)
+proving the Van der Waerden lower bound `W(3, 74) > 3723` (`w(2; 3, 74) >= 3724`).
+Compatible with `palomar-registry.org` (`Green14` / `VdW` format).
+-/
+
+namespace VdWCert_74_3723
+
+def starts (m d : Nat) : Nat → Nat
+  | 0 => m
+  | j + 1 => starts m d j &&& (m >>> ((j + 1) * d))
+
+theorem start_bit {m d a j : Nat} (h : ∀ i ≤ j, m.testBit (a + i * d)) :
+    (starts m d j).testBit a = true := by
+  induction j with
+  | zero =>
+    have h0 := h 0 (Nat.le_refl 0)
+    simpa [starts] using h0
+  | succ j ih =>
+    simp only [starts, Nat.testBit_and, Nat.testBit_shiftRight, Bool.and_eq_true]
+    refine ⟨ih (fun i hi => h i (Nat.le_succ_of_le hi)), ?_⟩
+    have hs := h (j + 1) (Nat.le_refl (j + 1))
+    simpa [Nat.add_comm] using hs
+
+def clear (N k m : Nat) : Bool :=
+  (List.range ((N - 1) / (k - 1))).all fun d => starts m (d + 1) (k - 1) == 0
+
+def red : Nat := 0x100004020000020000000001080000000000020000000000002200000000400000000000800040000000080001000000000200000140080001000c0008000000000000020000000200001000000000824000081002000020004400002000000000000100001000002000000000101000000000004009008000000000500800002001040000000000008082010000100000000001000040000001020000108000000000100200080000008000000000000010000200100000280400000080000001000000000000000800000000000044000002204800000000000010200000000000804000000000000400000408020000001000000012080001000040004000000020000000020000000000184000008000000000180000010000100020000000000000030100040000000200000000000000800008410200000000000200850003002000000002000000004000100000000802040040000000000006000004108000000000000020000020000000010000000001000000300000000000442080000000000000408000880000004010000008800000000000000200000000100140000000002000000000000010080800000000008200000100000400000000000010000040800000000000
+
+def blue : Nat := (2 ^ 3723 - 1) ^^^ red
+
+theorem no_red_3ap : clear 3723 3 red = true := by
+  decide +kernel
+
+theorem no_blue_74ap : clear 3723 74 blue = true := by
+  decide +kernel
+
+theorem vdw_w2_3_74_gt_3723_cert :
+    clear 3723 3 red = true ∧ clear 3723 74 blue = true :=
+  ⟨no_red_3ap, no_blue_74ap⟩
+
+end VdWCert_74_3723
